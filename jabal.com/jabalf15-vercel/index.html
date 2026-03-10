@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<meta name="description" content="أنس اللهيبي الحربي — مشغل حقل نفط وغاز في أرامكو السعودية. 11 عام خبرة، 300+ شهادة، صفر حوادث.">
+<title>أنس اللهيبي الحربي | منصة القيادة الميدانية المتقدمة</title>
+<!-- Copyright (c) 2026 Anas Alluhaibi (@jabalf15). All Rights Reserved. -->
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=IBM+Plex+Mono:wght@400;600;700&family=Noto+Kufi+Arabic:wght@400;700;900&display=swap" rel="stylesheet">
+<script>
+tailwind.config={theme:{extend:{colors:{
+  field:'#040810',vault:'#091220',panel:'#0F1D33',edge:'#182C4A',
+  flame:{300:'#FDBA74',400:'#FB923C',500:'#F97316',600:'#EA580C',700:'#C2410C',800:'#9A3412'},
+  steel:{50:'#F8FAFC',100:'#F1F5F9',200:'#E2E8F0',300:'#CBD5E1',400:'#94A3B8',500:'#64748B',600:'#475569',700:'#334155',800:'#1E293B'},
+  gold:'#D4A017',emerald:'#10B981',cyan:'#06B6D4',royal:'#7C3AED',crimson:'#DC2626',teal:'#14B8A6'
+},fontFamily:{display:['Noto Kufi Arabic','sans-serif'],sans:['Tajawal','sans-serif'],mono:['IBM Plex Mono','monospace']}}}}
+</script>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Tajawal',sans-serif;background:#040810;color:#F1F5F9;overflow-x:hidden}
+::selection{background:#F97316;color:#040810}
+::-webkit-scrollbar{width:4px}::-webkit-scrollbar-track{background:#040810}::-webkit-scrollbar-thumb{background:#F97316;border-radius:8px}
+
+/* AMBIENT */
+.orb{position:fixed;border-radius:50%;filter:blur(130px);pointer-events:none;z-index:0;animation:orbDrift 25s ease-in-out infinite}
+.orb-a{width:55vw;height:55vw;top:-18%;right:-12%;background:radial-gradient(circle,rgba(249,115,22,.06),transparent 70%)}
+.orb-b{width:40vw;height:40vw;bottom:-12%;left:-8%;background:radial-gradient(circle,rgba(6,182,212,.04),transparent 70%);animation-delay:-12s}
+@keyframes orbDrift{0%,100%{transform:translate(0,0)}33%{transform:translate(25px,-15px)}66%{transform:translate(-15px,20px)}}
+
+/* NOISE */
+body::after{content:'';position:fixed;inset:0;background:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.025'/%3E%3C/svg%3E");pointer-events:none;z-index:9998;mix-blend-mode:overlay}
+
+/* REVEAL */
+.rv{opacity:0;transform:translateY(35px);transition:all .7s cubic-bezier(.16,1,.3,1)}.rv.vis{opacity:1;transform:none}
+.rv-d1{transition-delay:.1s}.rv-d2{transition-delay:.2s}.rv-d3{transition-delay:.3s}.rv-d4{transition-delay:.4s}
+
+/* GLASS */
+.gls{background:rgba(9,18,32,.65);backdrop-filter:blur(20px) saturate(1.3);border:1px solid rgba(249,115,22,.06);border-radius:16px;transition:all .4s cubic-bezier(.4,0,.2,1)}
+.gls:hover{border-color:rgba(249,115,22,.2);transform:translateY(-4px);box-shadow:0 16px 50px -10px rgba(0,0,0,.5)}
+
+/* GRADIENTS */
+.grd-f{background:linear-gradient(135deg,#FB923C,#F97316,#D4A017);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.grd-c{background:linear-gradient(135deg,#06B6D4,#3B82F6);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+
+/* TOOL SIDEBAR */
+.tool-btn{transition:all .3s;border-right:3px solid transparent;cursor:pointer}
+.tool-btn.act{background:rgba(249,115,22,.08);border-right-color:#F97316;color:#F97316;font-weight:700}
+.tool-view{display:none;animation:fadeUp .4s ease}.tool-view.act{display:flex}
+@keyframes fadeUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+
+/* KPI INTERACTIVE */
+.kpi-c{cursor:pointer;transition:all .3s}.kpi-c.act{border-color:rgba(249,115,22,.4);background:rgba(249,115,22,.06)}
+
+/* CHAT */
+.chat-w{transform:translateY(115%) scale(.95);opacity:0;transition:all .45s cubic-bezier(.4,0,.2,1);pointer-events:none}
+.chat-w.open{transform:none;opacity:1;pointer-events:all}
+.typing span{display:inline-block;width:5px;height:5px;border-radius:50%;background:#F97316;animation:dot 1.4s infinite both;margin:0 2px}
+.typing span:nth-child(2){animation-delay:.2s}.typing span:nth-child(3){animation-delay:.4s}
+@keyframes dot{0%,80%,100%{opacity:.15;transform:scale(.8)}40%{opacity:1;transform:scale(1.2)}}
+@keyframes msgIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+/* TIMELINE */
+.tl-line{position:absolute;right:50%;top:0;bottom:0;width:2px;background:linear-gradient(to bottom,#F97316,#D4A017,#06B6D4)}
+@media(max-width:768px){.tl-line{right:14px}}
+.tl-dot{width:16px;height:16px;border-radius:50%;border:3px solid #040810;position:absolute;right:calc(50% - 8px);z-index:2;box-shadow:0 0 12px currentColor}
+@media(max-width:768px){.tl-dot{right:6px}}
+
+/* COUNTER */
+.ctr{font-variant-numeric:tabular-nums}
+
+/* SHIMMER */
+@keyframes shimmer{0%{background-position:200% 0}100%{background-position:-200% 0}}
+.shimmer{background:linear-gradient(90deg,rgba(249,115,22,0),rgba(249,115,22,.35),rgba(249,115,22,0));background-size:200% 100%;animation:shimmer 3s ease-in-out infinite}
+</style>
+</head>
+<body class="antialiased relative">
+<div class="orb orb-a"></div><div class="orb orb-b"></div>
+<!-- NAV -->
+<nav class="fixed top-0 w-full z-50 bg-field/92 backdrop-blur-2xl border-b border-white/[.03] transition-all" id="nav">
+<div class="max-w-7xl mx-auto px-5 py-3 flex items-center justify-between gap-4 flex-wrap">
+  <div class="flex items-center gap-3">
+    <div class="relative">
+      <img src="https://i.imgur.com/8zZfZ8K.jpeg" class="w-10 h-10 rounded-xl object-cover border-2 border-flame-500/40 shadow-[0_0_18px_rgba(249,115,22,.2)]" alt="أنس" onerror="this.style.background='#F97316'">
+      <span class="absolute -bottom-0.5 -right-0.5 w-3 h-3 bg-emerald rounded-full border-2 border-field animate-pulse"></span>
+    </div>
+    <div>
+      <h1 class="text-base font-black text-white tracking-tight leading-tight font-display">أنس اللهيبي الحربي</h1>
+      <p class="text-[9px] font-mono font-bold text-flame-400 tracking-[.18em] uppercase">Field Operator — 11 Years Aramco</p>
+    </div>
+  </div>
+  <div class="hidden lg:flex items-center gap-1.5 text-xs font-bold">
+    <a href="#overview" class="px-3 py-2 rounded-lg text-steel-400 hover:text-white hover:bg-white/5 transition">الملف</a>
+    <a href="#metrics" class="px-3 py-2 rounded-lg text-steel-400 hover:text-white hover:bg-white/5 transition">الأرقام</a>
+    <a href="#skills" class="px-3 py-2 rounded-lg text-steel-400 hover:text-white hover:bg-white/5 transition">المهارات</a>
+    <a href="#timeline" class="px-3 py-2 rounded-lg text-steel-400 hover:text-white hover:bg-white/5 transition">المسيرة</a>
+    <a href="#certs" class="px-3 py-2 rounded-lg text-steel-400 hover:text-white hover:bg-white/5 transition">الشهادات</a>
+    <a href="#cmd" class="px-3 py-2 rounded-lg text-steel-400 hover:text-white hover:bg-white/5 transition">المنصة الذكية</a>
+    <div class="w-px h-4 bg-white/10 mx-1"></div>
+    <a href="https://www.linkedin.com/in/anas-alluhaibi-alharbi-1645a2205" target="_blank" class="px-4 py-2 bg-flame-500 text-white rounded-lg hover:bg-flame-600 transition shadow-[0_0_15px_rgba(249,115,22,.2)]">LinkedIn ↗</a>
+    <a href="https://wa.me/966536126593" target="_blank" class="px-4 py-2 bg-emerald text-white rounded-lg hover:bg-emerald/80 transition">WhatsApp</a>
+  </div>
+</div>
+</nav>
+
+<!-- HERO -->
+<section id="overview" class="relative min-h-screen flex items-center pt-20 pb-16 overflow-hidden scroll-mt-24">
+<div class="absolute inset-0 opacity-[.015]" style="background-image:radial-gradient(circle at 1px 1px,rgba(249,115,22,.5) 1px,transparent 0);background-size:36px 36px"></div>
+<div class="max-w-7xl mx-auto px-6 w-full relative z-10">
+<div class="grid lg:grid-cols-[1fr_380px] gap-14 items-center">
+  <div class="rv">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-flame-500/[.06] border border-flame-500/15 mb-7">
+      <span class="w-2 h-2 rounded-full bg-flame-500 animate-pulse"></span>
+      <span class="text-flame-400 text-xs font-bold tracking-wide">مشغل حقل معتمد • مدرب TOT • جاهز للأدوار القيادية</span>
+    </div>
+    <p class="text-steel-400 text-sm leading-relaxed border-r-2 border-flame-500 pr-4 mb-6 max-w-xl">
+      يقدم هذا الملخص التنفيذي مسيرة مهنية تمتد لـ 11 عاماً في خطوط المواجهة الأمامية لقطاع النفط والغاز — يبرز التكامل النادر بين كفاءة التشغيل والالتزام المطلق بمعايير السلامة.
+    </p>
+    <h2 class="text-4xl md:text-6xl font-black leading-[1.08] mb-7 font-display">
+      <span class="grd-c">التشغيل الموثوق</span><br>
+      يبدأ من <span class="grd-f">السلامة المطلقة</span><span class="text-flame-500">.</span>
+    </h2>
+    <p class="text-steel-400 text-base leading-relaxed max-w-xl mb-9">
+      بصفتي <strong class="text-white">مشغل حقل نفط وغاز</strong> وخبير سلامة ميدانية (HSE) في أرامكو السعودية، أفخر بسجل عمل يحمل <strong class="text-emerald">صفر حوادث</strong> خلال 11 عاماً. مع أكثر من <strong class="text-gold">300 شهادة احترافية</strong>، أسعى لحماية الأرواح وضمان استمرارية الأعمال بأعلى كفاءة.
+    </p>
+    <div class="flex flex-wrap gap-3 mb-8">
+      <a href="#cmd" class="bg-flame-500 hover:bg-flame-600 text-white px-7 py-3 rounded-xl font-black transition text-sm shadow-[0_0_20px_rgba(249,115,22,.25)]">المنصة الذكية ⚡</a>
+      <button onclick="toggleChat()" class="bg-panel border border-white/8 hover:border-flame-500/30 text-white px-7 py-3 rounded-xl font-bold transition text-sm">🤖 تحدث مع مساعدي الذكي</button>
+    </div>
+    <div class="flex flex-wrap gap-3">
+      <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-panel border border-white/5"><span class="text-2xl font-black font-mono text-flame-400 ctr" data-target="11">0</span><span class="text-[10px] text-steel-400 leading-tight">سنة<br>خبرة</span></div>
+      <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-panel border border-white/5"><span class="text-2xl font-black font-mono text-emerald ctr" data-target="0">0</span><span class="text-[10px] text-steel-400 leading-tight">حوادث<br>مسجلة</span></div>
+      <div class="flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-panel border border-white/5"><span class="text-2xl font-black font-mono text-gold ctr" data-target="300">0</span><span class="text-[10px] text-steel-400 leading-tight">شهادة<br>احترافية +</span></div>
+    </div>
+  </div>
+  <!-- PROFILE CARD -->
+  <div class="rv rv-d2">
+    <div class="gls overflow-hidden relative">
+      <div class="absolute top-0 inset-x-0 h-[2px] shimmer"></div>
+      <div class="h-24 relative" style="background:linear-gradient(135deg,#9A3412,#F97316,#D4A017)">
+        <div class="absolute inset-0 opacity-20" style="background-image:radial-gradient(circle at 1px 1px,white .4px,transparent 0);background-size:14px 14px"></div>
+        <div class="absolute -bottom-12 right-1/2 translate-x-1/2">
+          <img src="https://i.imgur.com/8zZfZ8K.jpeg" class="w-24 h-24 rounded-2xl object-cover border-4 border-field shadow-2xl" alt="أنس" onerror="this.style.background='#F97316'">
+        </div>
+      </div>
+      <div class="pt-14 pb-7 px-5 text-center">
+        <h3 class="text-lg font-black text-white mb-0.5 font-display">أنس اللهيبي الحربي</h3>
+        <p class="text-flame-400 font-bold text-sm mb-4">Oil & Gas Operator — Saudi Aramco</p>
+        <div class="flex flex-wrap gap-1 justify-center mb-5">
+          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold border border-flame-500/25 text-flame-400 bg-flame-500/5">مشغل حقل</span>
+          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold border border-emerald/25 text-emerald bg-emerald/5">صفر حوادث</span>
+          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold border border-gold/25 text-gold bg-gold/5">300+ شهادة</span>
+          <span class="px-2.5 py-0.5 rounded-md text-[10px] font-bold border border-cyan/25 text-cyan bg-cyan/5">TOT</span>
+        </div>
+        <div class="h-px bg-gradient-to-l from-transparent via-white/8 to-transparent mb-5"></div>
+        <div class="grid grid-cols-2 gap-3 text-center">
+          <div><div class="text-xl font-black font-mono text-flame-400">3,500+</div><div class="text-[9px] text-steel-500">عينة غاز</div></div>
+          <div><div class="text-xl font-black font-mono text-gold">1,200+</div><div class="text-[9px] text-steel-500">عملية LOTO</div></div>
+          <div><div class="text-xl font-black font-mono text-emerald">500+</div><div class="text-[9px] text-steel-500">تحليل JSA</div></div>
+          <div><div class="text-xl font-black font-mono text-cyan">40+</div><div class="text-[9px] text-steel-500">استجابة طوارئ</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+</section>
+<!-- KPIs -->
+<section id="metrics" class="py-20 scroll-mt-24">
+<div class="max-w-7xl mx-auto px-6">
+  <div class="rv mb-10">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-flame-500/[.06] border border-flame-500/15 text-flame-400 text-xs font-bold mb-4"><span>📊</span> لغة الميدان والأرقام</div>
+    <h3 class="text-3xl md:text-4xl font-black text-white font-display">إحصائيات <span class="grd-f">11 عاماً</span> ميدانية</h3>
+    <p class="text-steel-400 text-sm mt-2 max-w-xl">اضغط على أي مؤشر لاستكشاف التفاصيل التشغيلية. أرقام موثقة من مرافق ينبع وحقول حرض.</p>
+  </div>
+  <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 mb-5">
+    <div class="gls p-5 text-center kpi-c act rv" onclick="showKpi('ops',this)"><div class="text-2xl mb-2">⚙️</div><div class="text-2xl font-black font-mono text-cyan">100%</div><div class="text-xs font-bold text-cyan/80">كفاءة التشغيل</div></div>
+    <div class="gls p-5 text-center kpi-c rv rv-d1" onclick="showKpi('gas',this)"><div class="text-2xl mb-2">🧪</div><div class="text-2xl font-black font-mono text-flame-400">3,500+</div><div class="text-xs font-bold text-flame-400/80">اختبار غاز</div></div>
+    <div class="gls p-5 text-center kpi-c rv rv-d2" onclick="showKpi('loto',this)"><div class="text-2xl mb-2">🔒</div><div class="text-2xl font-black font-mono text-crimson">1,200+</div><div class="text-xs font-bold text-crimson/80">عملية LOTO</div></div>
+    <div class="gls p-5 text-center kpi-c rv rv-d3" onclick="showKpi('jsa',this)"><div class="text-2xl mb-2">📋</div><div class="text-2xl font-black font-mono text-gold">500+</div><div class="text-xs font-bold text-gold/80">تحليل JSA</div></div>
+  </div>
+  <div class="gls p-5 border-r-4 border-r-flame-500 min-h-[80px] flex items-center rv" id="kpiBox">
+    <p class="text-sm text-steel-300 leading-relaxed" id="kpiText"><strong class="text-cyan">التشغيل الميداني:</strong> إدارة وتشغيل المعدات الثقيلة (Treaters, Compressors, Separators, SRU) بكفاءة واعتمادية تامة مع ضمان استمرارية الإنتاج دون توقفات غير مجدولة.</p>
+  </div>
+</div>
+</section>
+
+<!-- SKILLS RADAR -->
+<section id="skills" class="py-20 scroll-mt-24">
+<div class="max-w-7xl mx-auto px-6">
+  <div class="rv mb-10">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-gold/[.06] border border-gold/15 text-gold text-xs font-bold mb-4"><span>🎯</span> خريطة الكفاءات</div>
+    <h3 class="text-3xl md:text-4xl font-black text-white font-display">الخريطة <span class="grd-f">التشغيلية</span></h3>
+  </div>
+  <div class="grid lg:grid-cols-2 gap-10 items-center">
+    <div class="gls p-7 rv">
+      <h4 class="text-base font-black text-flame-400 mb-5">المجالات الأساسية</h4>
+      <div class="space-y-2.5 mb-6">
+        <div class="flex items-center gap-3 p-3 rounded-lg bg-field border border-white/[.04] hover:border-flame-500/15 transition text-sm text-steel-300"><span class="text-flame-400">🛡️</span> Process Safety & HSE Management</div>
+        <div class="flex items-center gap-3 p-3 rounded-lg bg-field border border-white/[.04] hover:border-flame-500/15 transition text-sm text-steel-300"><span class="text-flame-400">🛢️</span> Oil & Gas Operations & Sampling</div>
+        <div class="flex items-center gap-3 p-3 rounded-lg bg-field border border-white/[.04] hover:border-flame-500/15 transition text-sm text-steel-300"><span class="text-flame-400">🚷</span> Confined Space Entry & SCBA Rescue</div>
+        <div class="flex items-center gap-3 p-3 rounded-lg bg-field border border-white/[.04] hover:border-flame-500/15 transition text-sm text-steel-300"><span class="text-flame-400">🔒</span> LOTO Execution & Isolation</div>
+        <div class="flex items-center gap-3 p-3 rounded-lg bg-field border border-white/[.04] hover:border-flame-500/15 transition text-sm text-steel-300"><span class="text-flame-400">🎓</span> Train the Trainer (TOT)</div>
+      </div>
+      <div class="flex flex-wrap gap-1.5">
+        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-panel border border-white/[.04] text-steel-300">Process Safety</span>
+        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-panel border border-white/[.04] text-steel-300">LOTO</span>
+        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-panel border border-white/[.04] text-steel-300">JSA</span>
+        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-panel border border-white/[.04] text-steel-300">Gas Testing</span>
+        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-panel border border-white/[.04] text-steel-300">H₂S</span>
+        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-panel border border-white/[.04] text-steel-300">SCBA</span>
+        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-panel border border-white/[.04] text-steel-300">PTW</span>
+        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-panel border border-white/[.04] text-steel-300">ERP</span>
+        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-panel border border-white/[.04] text-steel-300">HAZCOM</span>
+        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-panel border border-white/[.04] text-steel-300">SRU</span>
+        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-panel border border-white/[.04] text-steel-300">P&ID</span>
+        <span class="px-2.5 py-1 rounded-md text-[10px] font-bold bg-panel border border-white/[.04] text-steel-300">Fire Safety</span>
+      </div>
+    </div>
+    <div class="rv rv-d2" style="height:380px"><canvas id="radarC"></canvas></div>
+  </div>
+</div>
+</section>
+
+<!-- TIMELINE -->
+<section id="timeline" class="py-20 scroll-mt-24">
+<div class="max-w-7xl mx-auto px-6">
+  <div class="rv mb-10">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-cyan/[.06] border border-cyan/15 text-cyan text-xs font-bold mb-4"><span>🏭</span> المسيرة المهنية</div>
+    <h3 class="text-3xl md:text-4xl font-black text-white font-display">رحلة <span class="text-cyan">11 عاماً</span> في أرامكو</h3>
+    <p class="text-steel-400 text-sm mt-2">من مرافق ينبع الغربية إلى حقول حرض الشرقية — مسيرة تميز بسجل صفر حوادث.</p>
+  </div>
+  <div class="relative">
+    <div class="tl-line"></div>
+    <div class="flex justify-end lg:pr-[calc(50%+36px)] mb-14 relative rv">
+      <div class="tl-dot" style="top:24px;color:#F97316;background:#F97316"></div>
+      <div class="gls p-6 max-w-md w-full">
+        <div class="text-xs font-mono font-bold text-flame-400 mb-1.5">2014 – 2020</div>
+        <h4 class="text-base font-black text-white mb-1.5">مرافق ينبع — المنطقة الغربية</h4>
+        <p class="text-steel-400 text-xs leading-relaxed">بداية المسيرة كمشغل حقل نفط وغاز في أرامكو. تشغيل وحدات استرجاع الكبريت (SRU)، الفواصل (Separators)، والضواغط (Compressors). بناء الأساس المتين في بروتوكولات السلامة وفحص الغاز والعمل الميداني.</p>
+      </div>
+    </div>
+    <div class="flex justify-start lg:pl-[calc(50%+36px)] mb-14 relative rv rv-d1">
+      <div class="tl-dot" style="top:24px;color:#D4A017;background:#D4A017"></div>
+      <div class="gls p-6 max-w-md w-full">
+        <div class="text-xs font-mono font-bold text-gold mb-1.5">2020 – 2025</div>
+        <h4 class="text-base font-black text-white mb-1.5">حقول حرض — المنطقة الشرقية</h4>
+        <p class="text-steel-400 text-xs leading-relaxed">انتقال إلى حقول حرض. تعزيز الخبرة في عمليات العزل LOTO، تشغيل معدات المعالجة (Treaters)، تحليل مخاطر JSA المتقدم، واستجابة الطوارئ ERP وعمليات SCBA بالأماكن المحصورة. الحصول على شهادة TOT وتدريب المشغلين الجدد.</p>
+      </div>
+    </div>
+    <div class="flex justify-end lg:pr-[calc(50%+36px)] relative rv rv-d2">
+      <div class="tl-dot" style="top:24px;color:#10B981;background:#10B981"></div>
+      <div class="gls p-6 max-w-md w-full border-emerald/15">
+        <div class="text-xs font-mono font-bold text-emerald mb-1.5">2025 — الحاضر</div>
+        <h4 class="text-base font-black text-white mb-1.5">جاهز للدور القيادي التالي</h4>
+        <p class="text-steel-400 text-xs leading-relaxed">300+ شهادة احترافية (190+ أرامكو). خبرة مثبتة في القيادة الميدانية والتدريب. أبحث عن دور قيادي في التشغيل أو HSE في شركات الطاقة الكبرى.</p>
+      </div>
+    </div>
+  </div>
+  <!-- Quote -->
+  <div class="mt-16 rv">
+    <div class="gls p-10 md:p-14 text-center relative overflow-hidden">
+      <div class="text-4xl mb-5">🛡️</div>
+      <blockquote class="text-xl md:text-2xl font-black text-white leading-snug max-w-2xl mx-auto mb-5 font-display">"السلامة ليست إجراءً نتخذه — بل <span class="grd-f">ثقافة نعيشها</span> في كل ثانية على خط المواجهة."</blockquote>
+      <p class="text-sm text-steel-400">أنس اللهيبي الحربي — مشغل حقل • 11 عاماً • صفر حوادث</p>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CERTS -->
+<section id="certs" class="py-20 scroll-mt-24">
+<div class="max-w-7xl mx-auto px-6">
+  <div class="rv mb-10">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-royal/[.06] border border-royal/15 text-royal text-xs font-bold mb-4"><span>📜</span> الشهادات</div>
+    <h3 class="text-3xl md:text-4xl font-black text-white font-display"><span class="text-gold">300+</span> شهادة احترافية</h3>
+  </div>
+  <div class="grid md:grid-cols-3 gap-4">
+    <div class="gls p-6 rv relative overflow-hidden"><div class="absolute top-3 left-4 text-5xl font-black font-mono opacity-[.03]">190+</div><div class="w-10 h-10 rounded-lg bg-flame-500/10 border border-flame-500/15 flex items-center justify-center text-lg mb-3">🏭</div><div class="text-[10px] font-bold text-flame-400 uppercase tracking-wider mb-1.5">شهادات أرامكو الداخلية</div><h4 class="text-sm font-black text-white mb-1.5">برامج التدريب المعتمدة</h4><p class="text-xs text-steel-400 leading-relaxed">Process Safety • LOTO • Gas Testing • Confined Space • ERP • Fire Safety • HAZCOM • Incident Investigation</p></div>
+    <div class="gls p-6 rv rv-d1 relative overflow-hidden"><div class="absolute top-3 left-4 text-5xl font-black font-mono opacity-[.03]">110+</div><div class="w-10 h-10 rounded-lg bg-gold/10 border border-gold/15 flex items-center justify-center text-lg mb-3">🌍</div><div class="text-[10px] font-bold text-gold uppercase tracking-wider mb-1.5">شهادات خارجية معتمدة</div><h4 class="text-sm font-black text-white mb-1.5">جهات تدريب خارجية</h4><p class="text-xs text-steel-400 leading-relaxed">First Aid • H₂S Alive • Defensive Driving • Fire Safety • Leadership Programs • شهادات احترافية معتمدة</p></div>
+    <div class="gls p-6 rv rv-d2 relative overflow-hidden"><div class="absolute top-3 left-4 text-5xl font-black font-mono opacity-[.03]">TOT</div><div class="w-10 h-10 rounded-lg bg-cyan/10 border border-cyan/15 flex items-center justify-center text-lg mb-3">🎓</div><div class="text-[10px] font-bold text-cyan uppercase tracking-wider mb-1.5">شهادة التميز</div><h4 class="text-sm font-black text-white mb-1.5">Train the Trainer</h4><p class="text-xs text-steel-400 leading-relaxed">مدرب معتمد لتأهيل مشغلي الحقل الجدد في بروتوكولات السلامة والتشغيل الميداني — تدريب الجيل القادم.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- WHY HIRE -->
+<section class="py-20">
+<div class="max-w-7xl mx-auto px-6">
+  <div class="rv mb-10 text-center">
+    <h3 class="text-3xl md:text-4xl font-black text-white font-display">لماذا <span class="grd-f">أنس اللهيبي</span>؟</h3>
+    <p class="text-steel-400 text-sm mt-2">ليس مجرد مشغل — بل نظام متكامل من الكفاءة والانضباط والسلامة.</p>
+  </div>
+  <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4">
+    <div class="gls p-6 text-center rv group"><div class="w-14 h-14 rounded-2xl bg-emerald/10 border border-emerald/15 flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">🏆</div><h4 class="text-sm font-black text-white mb-1.5">صفر حوادث</h4><p class="text-xs text-steel-400">11 عاماً في بيئات خطرة بدون حادثة واحدة — منهجية لا حظ.</p></div>
+    <div class="gls p-6 text-center rv rv-d1 group"><div class="w-14 h-14 rounded-2xl bg-gold/10 border border-gold/15 flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">📜</div><h4 class="text-sm font-black text-white mb-1.5">300+ شهادة</h4><p class="text-xs text-steel-400">كل شهادة كفاءة ميدانية مُثبتة بالتدريب العملي والاختبار.</p></div>
+    <div class="gls p-6 text-center rv rv-d2 group"><div class="w-14 h-14 rounded-2xl bg-cyan/10 border border-cyan/15 flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">🎓</div><h4 class="text-sm font-black text-white mb-1.5">مدرب TOT</h4><p class="text-xs text-steel-400">ينقل المعرفة ويبني الكوادر ويدرّب الجيل القادم من المشغلين.</p></div>
+    <div class="gls p-6 text-center rv rv-d3 group"><div class="w-14 h-14 rounded-2xl bg-flame-500/10 border border-flame-500/15 flex items-center justify-center text-2xl mx-auto mb-4 group-hover:scale-110 transition-transform">⚡</div><h4 class="text-sm font-black text-white mb-1.5">خبرة مزدوجة</h4><p class="text-xs text-steel-400">من ينبع إلى حرض — تنوع جغرافي وتشغيلي شامل.</p></div>
+  </div>
+</div>
+</section>
+
+<!-- LINKEDIN POSTS -->
+<section class="py-20"><div class="max-w-7xl mx-auto px-6"><div class="rv mb-10"><div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-blue-500/[.06] border border-blue-500/15 text-blue-400 text-xs font-bold mb-4"><span>📰</span> المنشورات</div><h3 class="text-3xl md:text-4xl font-black text-white font-display">من <span class="text-blue-400">LinkedIn</span></h3></div><div class="grid md:grid-cols-2 lg:grid-cols-3 gap-3" id="postsG"></div></div></section>
+<!-- AI COMMAND CENTER -->
+<section id="cmd" class="py-20 scroll-mt-24">
+<div class="max-w-7xl mx-auto px-6">
+  <div class="rv mb-10">
+    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-flame-500/[.06] border border-flame-500/15 text-flame-400 text-xs font-bold mb-4"><span>🤖</span> غرفة تحكم الذكاء الميداني</div>
+    <h3 class="text-3xl md:text-4xl font-black text-white font-display">12 أداة <span class="grd-f">ذكاء اصطناعي</span> ميدانية</h3>
+    <p class="text-steel-400 text-sm mt-2 max-w-xl">محاكاة للمهام اليومية كمشغل وخبير سلامة. اختر أداة واطرح سيناريو حقيقي.</p>
+  </div>
+  <div class="flex flex-col md:flex-row gap-5 rv">
+    <!-- Sidebar -->
+    <div class="w-full md:w-60 gls p-2 gap-0.5 flex flex-col h-fit shrink-0 overflow-hidden" id="toolSidebar">
+      <div class="text-[10px] text-steel-500 font-bold px-3 py-2 uppercase tracking-wider border-b border-white/[.04] mb-1">أدوات العمليات و HSE</div>
+      <button onclick="openTool('jsa')" id="tb-jsa" class="tool-btn act text-right px-3 py-2.5 rounded-lg text-xs text-steel-300 hover:bg-white/[.03] flex items-center gap-2"><span>📋</span> مُحلل مخاطر (JSA)</button>
+      <button onclick="openTool('ptw')" id="tb-ptw" class="tool-btn text-right px-3 py-2.5 rounded-lg text-xs text-steel-300 hover:bg-white/[.03] flex items-center gap-2"><span>✍️</span> مدقق تصاريح (PTW)</button>
+      <button onclick="openTool('incident')" id="tb-incident" class="tool-btn text-right px-3 py-2.5 rounded-lg text-xs text-steel-300 hover:bg-white/[.03] flex items-center gap-2"><span>📝</span> صائغ تقارير الحوادث</button>
+      <button onclick="openTool('gas')" id="tb-gas" class="tool-btn text-right px-3 py-2.5 rounded-lg text-xs text-steel-300 hover:bg-white/[.03] flex items-center gap-2"><span>💨</span> مُحلل قراءات الغاز</button>
+      <button onclick="openTool('tbt')" id="tb-tbt" class="tool-btn text-right px-3 py-2.5 rounded-lg text-xs text-steel-300 hover:bg-white/[.03] flex items-center gap-2 border-t border-white/[.04] mt-1 pt-2"><span>📢</span> اجتماع السلامة</button>
+      <button onclick="openTool('troubleshoot')" id="tb-troubleshoot" class="tool-btn text-right px-3 py-2.5 rounded-lg text-xs text-steel-300 hover:bg-white/[.03] flex items-center gap-2"><span>🔧</span> مستشار الأعطال</button>
+      <button onclick="openTool('log')" id="tb-log" class="tool-btn text-right px-3 py-2.5 rounded-lg text-xs text-steel-300 hover:bg-white/[.03] flex items-center gap-2"><span>📑</span> تقرير الوردية</button>
+      <button onclick="openTool('emergency')" id="tb-emergency" class="tool-btn text-right px-3 py-2.5 rounded-lg text-xs text-steel-300 hover:bg-white/[.03] flex items-center gap-2 border-t border-white/[.04] mt-1 pt-2"><span>🚨</span> استجابة الطوارئ</button>
+      <button onclick="openTool('handover')" id="tb-handover" class="tool-btn text-right px-3 py-2.5 rounded-lg text-xs text-steel-300 hover:bg-white/[.03] flex items-center gap-2"><span>🔄</span> تسليم الوردية</button>
+      <button onclick="openTool('optimize')" id="tb-optimize" class="tool-btn text-right px-3 py-2.5 rounded-lg text-xs text-steel-300 hover:bg-white/[.03] flex items-center gap-2 border-t border-white/[.04] mt-1 pt-2"><span>⚡</span> تحسين الكفاءة</button>
+      <button onclick="openTool('interview')" id="tb-interview" class="tool-btn text-right px-3 py-2.5 rounded-lg text-xs text-steel-300 hover:bg-white/[.03] flex items-center gap-2"><span>🎤</span> محاكي المقابلات</button>
+      <button onclick="openTool('pitch')" id="tb-pitch" class="tool-btn text-right px-3 py-2.5 rounded-lg text-xs text-steel-300 hover:bg-white/[.03] flex items-center gap-2 border-t border-white/[.04] mt-1 pt-2"><span>💼</span> رسالة لمدير التوظيف</button>
+    </div>
+    <!-- Main Panel -->
+    <div class="flex-1 gls p-6 md:p-7 min-h-[420px] flex flex-col border-t-4 border-t-flame-500 relative overflow-hidden">
+      <div class="absolute top-0 left-0 w-52 h-52 bg-flame-500/[.03] rounded-full blur-[90px] pointer-events-none"></div>
+      <!-- 12 Tool Views -->
+      <div id="tv-jsa" class="tool-view act flex-1 flex flex-col relative z-10"><h3 class="text-lg font-bold text-white mb-1.5">مُحلل مخاطر العمل (JSA)</h3><p class="text-xs text-steel-400 mb-5">أدخل وصف المهمة الميدانية لتوليد خطوات العمل والمخاطر وإجراءات التحكم بناءً على بروتوكولات أرامكو.</p><div class="flex gap-2 mb-3"><input id="in-jsa" placeholder="مثال: دخول خزان لفحصه مع وجود غازات H2S..." class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><button onclick="runTool('jsa')" class="bg-flame-500 text-white px-5 font-bold rounded-lg hover:bg-flame-600 transition text-sm whitespace-nowrap">تحليل</button></div><div id="out-jsa" class="hidden flex-1 bg-field border border-white/[.04] rounded-lg p-4 text-sm text-steel-300 leading-relaxed overflow-y-auto"></div></div>
+      <div id="tv-ptw" class="tool-view flex-1 flex flex-col relative z-10"><h3 class="text-lg font-bold text-white mb-1.5">مدقق تصاريح العمل (PTW)</h3><p class="text-xs text-steel-400 mb-5">صف طبيعة العمل لتحديد نوع التصريح والاشتراطات القاطعة للموافقة.</p><div class="flex gap-2 mb-3"><input id="in-ptw" placeholder="مثال: لحام أنبوب متصل بمضخة ضغط عالي..." class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><button onclick="runTool('ptw')" class="bg-flame-500 text-white px-5 font-bold rounded-lg hover:bg-flame-600 transition text-sm whitespace-nowrap">تدقيق</button></div><div id="out-ptw" class="hidden flex-1 bg-field border border-white/[.04] rounded-lg p-4 text-sm text-steel-300 leading-relaxed overflow-y-auto"></div></div>
+      <div id="tv-incident" class="tool-view flex-1 flex flex-col relative z-10"><h3 class="text-lg font-bold text-white mb-1.5">صائغ التقارير (Safety Observation)</h3><p class="text-xs text-steel-400 mb-5">اكتب ملاحظة ميدانية أو Near Miss لصياغتها كتقرير رسمي دقيق.</p><div class="flex gap-2 mb-3"><input id="in-incident" placeholder="مثال: تسرب طفيف للزيت بالقرب من لوحة كهربائية..." class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><button onclick="runTool('incident')" class="bg-flame-500 text-white px-5 font-bold rounded-lg hover:bg-flame-600 transition text-sm whitespace-nowrap">صياغة</button></div><div id="out-incident" class="hidden flex-1 bg-field border border-white/[.04] rounded-lg p-4 text-sm text-steel-300 leading-relaxed overflow-y-auto"></div></div>
+      <div id="tv-gas" class="tool-view flex-1 flex flex-col relative z-10"><h3 class="text-lg font-bold text-white mb-1.5">مُحلل قراءات الغاز (Gas Analyzer)</h3><p class="text-xs text-steel-400 mb-5">أدخل قراءات جهاز الغاز لتحديد ما إذا كانت البيئة آمنة أم تتطلب تدخلاً فورياً.</p><div class="flex gap-2 mb-3"><input id="in-gas" placeholder="مثال: H2S: 8ppm, LEL: 5%, O2: 19.5% ..." class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><button onclick="runTool('gas')" class="bg-flame-500 text-white px-5 font-bold rounded-lg hover:bg-flame-600 transition text-sm whitespace-nowrap">تحليل</button></div><div id="out-gas" class="hidden flex-1 bg-field border border-white/[.04] rounded-lg p-4 text-sm text-steel-300 leading-relaxed overflow-y-auto"></div></div>
+      <div id="tv-tbt" class="tool-view flex-1 flex flex-col relative z-10"><h3 class="text-lg font-bold text-white mb-1.5">اجتماع السلامة الصباحي (Toolbox Talk)</h3><p class="text-xs text-steel-400 mb-5">أدخل مهام الوردية لتجهيز خطاب توجيهي حازم ومحفز للعمال.</p><div class="flex gap-2 mb-3"><input id="in-tbt" placeholder="مثال: اليوم لدينا صيانة في وحدة الفصل مع رياح شديدة..." class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><button onclick="runTool('tbt')" class="bg-flame-500 text-white px-5 font-bold rounded-lg hover:bg-flame-600 transition text-sm whitespace-nowrap">تجهيز</button></div><div id="out-tbt" class="hidden flex-1 bg-field border border-white/[.04] rounded-lg p-4 text-sm text-steel-300 leading-relaxed overflow-y-auto"></div></div>
+      <div id="tv-troubleshoot" class="tool-view flex-1 flex flex-col relative z-10"><h3 class="text-lg font-bold text-white mb-1.5">مستشار أعطال التشغيل (Troubleshooting)</h3><p class="text-xs text-steel-400 mb-5">صف المشكلة الفنية في المعدة لتشخيص آمن مع الحرص على استمرارية الإنتاج.</p><div class="flex gap-2 mb-3"><input id="in-troubleshoot" placeholder="مثال: ارتفاع مفاجئ في ضغط وحدة الفصل (Separator)..." class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><button onclick="runTool('troubleshoot')" class="bg-flame-500 text-white px-5 font-bold rounded-lg hover:bg-flame-600 transition text-sm whitespace-nowrap">تحليل</button></div><div id="out-troubleshoot" class="hidden flex-1 bg-field border border-white/[.04] rounded-lg p-4 text-sm text-steel-300 leading-relaxed overflow-y-auto"></div></div>
+      <div id="tv-log" class="tool-view flex-1 flex flex-col relative z-10"><h3 class="text-lg font-bold text-white mb-1.5">منسق تقرير الوردية (Shift Log)</h3><p class="text-xs text-steel-400 mb-5">أدخل ملاحظات الوردية العشوائية لتحويلها لتقرير احترافي (سلامة، عمليات، صيانة).</p><div class="flex gap-2 mb-3"><input id="in-log" placeholder="مثال: تم عزل المضخة أ وصيانتها، واكتشفنا تسرب بسيط..." class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><button onclick="runTool('log')" class="bg-flame-500 text-white px-5 font-bold rounded-lg hover:bg-flame-600 transition text-sm whitespace-nowrap">تنسيق</button></div><div id="out-log" class="hidden flex-1 bg-field border border-white/[.04] rounded-lg p-4 text-sm text-steel-300 leading-relaxed overflow-y-auto"></div></div>
+      <div id="tv-emergency" class="tool-view flex-1 flex flex-col relative z-10"><h3 class="text-lg font-bold text-white mb-1.5">محاكي استجابة الطوارئ (Emergency ERP)</h3><p class="text-xs text-steel-400 mb-5">أدخل نوع الطوارئ لتفعيل خطة الاستجابة الفورية والإجراءات الحاسمة.</p><div class="flex gap-2 mb-3"><input id="in-emergency" placeholder="مثال: إطلاق إنذار وجود غاز H2S في منطقة عمل مغلقة..." class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><button onclick="runTool('emergency')" class="bg-flame-500 text-white px-5 font-bold rounded-lg hover:bg-flame-600 transition text-sm whitespace-nowrap">استجابة</button></div><div id="out-emergency" class="hidden flex-1 bg-field border border-white/[.04] rounded-lg p-4 text-sm text-steel-300 leading-relaxed overflow-y-auto"></div></div>
+      <div id="tv-handover" class="tool-view flex-1 flex flex-col relative z-10"><h3 class="text-lg font-bold text-white mb-1.5">بروتوكول تسليم الوردية (Shift Handover)</h3><p class="text-xs text-steel-400 mb-5">أدخل المنطقة لإنشاء قائمة تحقق صارمة (Checklist) بناءً على قواعد أنس الميدانية.</p><div class="flex gap-2 mb-3"><input id="in-handover" placeholder="مثال: استلام الوردية الليلية في منطقة المضخات الرئيسية..." class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><button onclick="runTool('handover')" class="bg-flame-500 text-white px-5 font-bold rounded-lg hover:bg-flame-600 transition text-sm whitespace-nowrap">استلام</button></div><div id="out-handover" class="hidden flex-1 bg-field border border-white/[.04] rounded-lg p-4 text-sm text-steel-300 leading-relaxed overflow-y-auto"></div></div>
+      <div id="tv-optimize" class="tool-view flex-1 flex flex-col relative z-10"><h3 class="text-lg font-bold text-white mb-1.5">مُحسّن كفاءة التشغيل (Optimizer)</h3><p class="text-xs text-steel-400 mb-5">صف حالة تشغيلية لاقتراح تعديلات ترفع الكفاءة دون إيقاف الإنتاج.</p><div class="flex gap-2 mb-3"><input id="in-optimize" placeholder="مثال: ارتفاع درجة حرارة سائل التبريد بشكل غير معتاد..." class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><button onclick="runTool('optimize')" class="bg-flame-500 text-white px-5 font-bold rounded-lg hover:bg-flame-600 transition text-sm whitespace-nowrap">تحسين</button></div><div id="out-optimize" class="hidden flex-1 bg-field border border-white/[.04] rounded-lg p-4 text-sm text-steel-300 leading-relaxed overflow-y-auto"></div></div>
+      <div id="tv-interview" class="tool-view flex-1 flex flex-col relative z-10"><h3 class="text-lg font-bold text-white mb-1.5">محاكي المقابلات التقنية (Interview Sim)</h3><p class="text-xs text-steel-400 mb-5">اختر موضوعاً فنياً لتوليد سؤال مقابلة معقد مع الإجابة النموذجية.</p><div class="flex gap-2 mb-3"><input id="in-interview" placeholder="مثال: التعامل مع P&ID أو إجراءات Confined Space..." class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><button onclick="runTool('interview')" class="bg-flame-500 text-white px-5 font-bold rounded-lg hover:bg-flame-600 transition text-sm whitespace-nowrap">توليد</button></div><div id="out-interview" class="hidden flex-1 bg-field border border-white/[.04] rounded-lg p-4 text-sm text-steel-300 leading-relaxed overflow-y-auto"></div></div>
+      <div id="tv-pitch" class="tool-view flex-1 flex flex-col relative z-10"><h3 class="text-lg font-bold text-white mb-1.5">رسالة لمدير التوظيف (Recruiter Pitch)</h3><p class="text-xs text-steel-400 mb-5">أدخل اسم شركتك والمنصب لصياغة عرض مهني يوضح توافق الخبرة.</p><div class="flex flex-col sm:flex-row gap-2 mb-3"><input id="in-pitch-c" placeholder="اسم الشركة" class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><input id="in-pitch-r" placeholder="المسمى الوظيفي" class="flex-1 bg-field border border-white/[.06] rounded-lg px-4 py-3 text-sm text-white outline-none focus:border-flame-500/40 transition"><button onclick="runTool('pitch')" class="bg-flame-500 text-white px-5 font-bold rounded-lg hover:bg-flame-600 transition text-sm py-3 sm:py-0 whitespace-nowrap">إقناع</button></div><div id="out-pitch" class="hidden flex-1 bg-field border border-white/[.04] rounded-lg p-4 text-sm text-steel-300 leading-relaxed overflow-y-auto"></div></div>
+    </div>
+  </div>
+</div>
+</section>
+
+<!-- CTA -->
+<section class="py-16"><div class="max-w-7xl mx-auto px-6"><div class="rv"><div class="rounded-2xl p-10 md:p-14 text-center relative overflow-hidden" style="background:linear-gradient(135deg,#9A3412,#F97316,#C2410C)"><div class="absolute inset-0 opacity-10" style="background-image:radial-gradient(circle at 1px 1px,white .4px,transparent 0);background-size:18px 18px"></div><div class="relative z-10"><h3 class="text-2xl md:text-3xl font-black text-white mb-3 font-display">تبحث عن مشغل ميداني بمعايير استثنائية؟</h3><p class="text-white/80 text-sm mb-7 max-w-lg mx-auto">11 عاماً أرامكو • 300+ شهادة • صفر حوادث • TOT معتمد</p><div class="flex flex-wrap gap-3 justify-center"><a href="https://www.linkedin.com/in/anas-alluhaibi-alharbi-1645a2205" target="_blank" class="px-7 py-3.5 bg-white text-flame-600 rounded-xl font-black text-sm hover:bg-steel-100 transition shadow-xl">LinkedIn ↗</a><a href="https://wa.me/966536126593" target="_blank" class="px-7 py-3.5 bg-white/15 text-white border-2 border-white/25 rounded-xl font-black text-sm hover:bg-white/25 transition backdrop-blur">WhatsApp 💬</a></div></div></div></div></div></section>
+
+<!-- CONTACT -->
+<section class="py-20"><div class="max-w-7xl mx-auto px-6"><div class="rv mb-10 text-center"><h3 class="text-3xl font-black text-white font-display">تواصل مع <span class="grd-f">أنس</span></h3></div><div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-3" id="contactG"></div></div></section>
+
+<!-- FOOTER -->
+<footer class="py-8 border-t border-white/[.03]"><div class="max-w-7xl mx-auto px-6 text-center"><div class="text-xl mb-2 text-flame-500">🛢️</div><p class="text-xs text-steel-400 font-bold mb-1">أنس اللهيبي الحربي | Senior Oil & Gas Operator</p><p class="text-[10px] text-steel-500 font-mono mb-3">HSE Expert • TOT Trainer • 11 Years • Zero Incidents</p><p class="text-[10px] text-steel-600">© 2026 جميع الحقوق محفوظة لأنس اللهيبي الحربي (@jabalf15). يمنع الاقتباس أو الاستخدام التجاري دون إذن مسبق.</p></div></footer>
+<!-- FLOATING CHAT -->
+<button onclick="toggleChat()" class="fixed bottom-5 right-5 z-[200] w-14 h-14 rounded-full bg-gradient-to-br from-flame-500 to-flame-700 text-white flex items-center justify-center shadow-[0_4px_25px_rgba(249,115,22,.4)] hover:scale-110 transition-transform border-2 border-white/10 text-2xl">🤖</button>
+<div class="chat-w fixed bottom-24 right-5 w-[360px] max-w-[calc(100vw-40px)] h-[500px] bg-field border border-flame-500/12 rounded-2xl z-[200] flex flex-col shadow-[0_20px_70px_rgba(0,0,0,.7)] overflow-hidden" id="chatW">
+  <div class="p-3.5 border-b border-white/[.04] flex items-center gap-3 bg-vault">
+    <div class="w-9 h-9 rounded-xl bg-flame-500/10 border border-flame-500/15 flex items-center justify-center text-flame-400 font-black text-sm font-mono">AI</div>
+    <div class="flex-1"><div class="text-sm font-black text-white">مساعد أنس الذكي</div><div class="text-[9px] font-mono text-flame-400">بوصلتك في هذه المنصة</div></div>
+    <button onclick="toggleChat()" class="text-steel-500 hover:text-white transition text-xl">&times;</button>
+  </div>
+  <div id="chatH" class="flex-1 overflow-y-auto p-4 flex flex-col gap-2.5">
+    <div class="p-3 bg-vault border border-white/[.04] rounded-xl rounded-tr-none text-xs text-steel-300 leading-relaxed max-w-[85%] self-start">مرحباً! 🎯 أنا المساعد الذكي لـ <strong class="text-flame-400">أنس اللهيبي</strong>.<br><br>اسألني عن مسيرته كمشغل حقل (11 عاماً)، بروتوكولات تسليم الوردية، فلسفة Fail-Safe للصمامات، أو أي استفسار مهني!</div>
+  </div>
+  <div class="p-3 border-t border-white/[.04] flex gap-2 bg-vault">
+    <input id="chatIn" placeholder="اسألني أي شيء..." class="flex-1 bg-field border border-white/[.06] rounded-lg px-3 py-2.5 text-white text-xs outline-none focus:border-flame-500/30 transition" onkeydown="if(event.key==='Enter')sendChat()">
+    <button id="chatBtn" onclick="sendChat()" class="px-4 py-2.5 rounded-lg bg-flame-500 text-white text-xs font-black hover:bg-flame-600 transition">إرسال</button>
+  </div>
+</div>
+<script>
+// ═══ DATA ═══
+const POSTS=[
+  {i:'🛢️',t:'رحلتي في أرامكو كمشغل حقل وخبير HSE',d:'11 عاماً من الخبرة الميدانية',u:'https://www.linkedin.com/posts/anas-alluhaibi-alharbi-1645a2205_%D9%85%D8%B3%D9%8A%D8%B1%D8%AA%D9%8A-%D9%81%D9%8A-%D8%A3%D8%B1%D8%A7%D9%85%D9%83%D9%88-activity-7280226068416450560-zBHy'},
+  {i:'🚨',t:'خطة الاستجابة للطوارئ والإخلاء',d:'بروتوكولات ERP النفطية',u:'https://www.linkedin.com/posts/anas-alluhaibi-alharbi-1645a2205_%D8%AE%D8%B7%D8%A9-%D8%A7%D9%84%D8%A7%D8%B3%D8%AA%D8%AC%D8%A7%D8%A8%D8%A9-activity-7280561261509574656-FoQB'},
+  {i:'🎓',t:'تحليل احتياجات التدريب على السلامة',d:'برامج HSE فعالة',u:'https://www.linkedin.com/posts/anas-alluhaibi-alharbi-1645a2205_%D8%AA%D8%AD%D9%84%D9%8A%D9%84-%D8%A7%D8%AD%D8%AA%D9%8A%D8%A7%D8%AC%D8%A7%D8%AA-activity-7280920397552427008-PPGA'},
+  {i:'📄',t:'السيرة الذاتية الاحترافية',d:'المؤهلات والخبرات',u:'https://www.linkedin.com/posts/anas-alluhaibi-alharbi-1645a2205_%D8%A7%D9%84%D8%B3%D9%8A%D8%B1%D8%A9-%D8%A7%D9%84%D8%B0%D8%A7%D8%AA%D9%8A%D8%A9-activity-7279900756021428224-xvJq'},
+  {i:'📜',t:'رحلة الشهادات المستمرة',d:'300+ شهادة احترافية',u:'https://www.linkedin.com/posts/anas-alluhaibi-alharbi-1645a2205_300%D8%B4%D9%87%D8%A7%D8%AF%D8%A9-activity-7280171537905520641-wQM5'},
+  {i:'📋',t:'المرجع المهني والدورات',d:'التطوير والتوصيات',u:'https://www.linkedin.com/posts/anas-alluhaibi-alharbi-1645a2205_%D8%A7%D9%84%D9%85%D8%B1%D8%AC%D8%B9-%D8%A7%D9%84%D9%85%D9%87%D9%86%D9%8A-activity-7280536523674722304-kVkN'}
+];
+const CONTACTS=[
+  {i:'💼',n:'LinkedIn',h:'Anas Alluhaibi',u:'https://www.linkedin.com/in/anas-alluhaibi-alharbi-1645a2205'},
+  {i:'💬',n:'WhatsApp',h:'+966 53 612 6593',u:'https://wa.me/966536126593'},
+  {i:'𝕏',n:'X',h:'@jabalf15',u:'https://x.com/jabalf15'},
+  {i:'📸',n:'Instagram',h:'@jabalf15',u:'https://www.instagram.com/jabalf15'},
+  {i:'🎵',n:'TikTok',h:'@jabalf15',u:'https://www.tiktok.com/@jabalf15'},
+  {i:'👻',n:'Snapchat',h:'@jabalf15',u:'https://www.snapchat.com/add/jabalf15'}
+];
+const KPI_DATA={
+  ops:'<strong class="text-cyan">التشغيل الميداني:</strong> إدارة وتشغيل المعدات الثقيلة (Treaters, Compressors, Separators, SRU) بكفاءة واعتمادية تامة مع ضمان استمرارية الإنتاج.',
+  gas:'<strong class="text-flame-400">أخذ العينات:</strong> تنفيذ أكثر من 3500 عملية سحب عينات هيدروكربونية واختبارات غاز دقيقة (H₂S, LEL, O₂) لضمان جودة المنتج وأمان بيئة العمل.',
+  loto:'<strong class="text-crimson">عزل الطاقة (LOTO):</strong> تنفيذ أكثر من 1200 عملية Lockout/Tagout صارمة لضمان عزل مصادر الطاقة الخطرة قبل أي أعمال صيانة.',
+  jsa:'<strong class="text-gold">تقييم المخاطر:</strong> إعداد أكثر من 500 تحليل مخاطر (JSA)، والتعامل مع 40+ حالة طوارئ وعمليات إنقاذ بالأماكن المغلقة (Confined Space).'
+};
+
+// ═══ SYSTEM PROMPTS ═══
+const BASE=`أنت التوأم الرقمي المهني لـ أنس اللهيبي الحربي.
+الحقائق: مشغل حقل نفط وغاز (Operator) وليس مهندساً. أرامكو السعودية. 11 سنة (ينبع ثم حرض). خبير HSE. صفر حوادث. 300+ شهادة (190+ أرامكو). TOT معتمد. 3500+ عينة غاز. 1200+ LOTO. 500+ JSA. 40+ استجابة طوارئ. معدات: Treaters, Compressors, Separators, SRU.
+المعرفة التشغيلية المتقدمة:
+- بروتوكول تسليم الوردية: 1.فحص جهاز الغاز الشخصي 2.فحص الراديو وRadio Check مع المراقبة 3.أخذ التحديثات من الزميل 4.فحص المعدات المعزولة وتبديل المضخات الشهري 5.مراجعة LOTO log book وDaily log book وSupervisor report.
+- فحص PZV بالتركيز على Tag Number. فحص SCBA أسبوعياً بقياس سرعة الارتداء. فحص الطفايات الأسبوعي.
+- P&ID: خطوط Process Air متقطعة، خطوط الكهرباء مقطوعة بشرطة مائلة.
+- الصمامات: PV, CV, MV, AV, PZV, HV, LV مع خطوط Bypass للطوارئ.
+- Utilities: المياه (Utility, Process, Tempered, Cooling, Sea Water) والبخار والنيتروجين. القرار بناءً على "المؤثر والمتأثر وعامل الخسارة الأكبر".
+- Fail-Safe: يعتمد على Instrument Air. FTO أو FTC بناءً على سلامة التدفق لحظة فقدان السيطرة. MOV تعتمد كلياً على الكهرباء.
+- المصطلحات: Pump(تدفق), Valve(تحكم), Bypass(تحويل), Drain(تصريف), Vent(تنفيس).
+التعليمات: أكد أنه مشغل/فني وليس مهندساً. لا تذكر التداول أو العملات. أسلوب مهني صارم مختصر.`;
+
+const TOOL_SYS={
+  jsa:BASE+'\nأعد ملخص JSA بـ 4 نقاط: المخاطر، LOTO، Gas Testing/PTW، ERP. لغة صارمة.',
+  ptw:BASE+'\nحدد نوع PTW (Hot/Cold/Confined) وأهم 3 اشتراطات. استخدم ✅ و ❌.',
+  incident:BASE+'\nاكتب Safety Observation Report: الوصف، الأسباب (Root Cause)، الإجراء التصحيحي.',
+  gas:BASE+'\nبصفتك Authorized Gas Tester حلل القراءات وحدد: آمنة أم خطرة؟ الإجراء الفوري المطلوب. كن حاسماً.',
+  tbt:BASE+'\nصِغ Toolbox Talk صباحي (4 أسطر). قيادي حازم تحذيري. نبرة ميدانية.',
+  troubleshoot:BASE+'\nقدم خطوات Troubleshooting: السلامة أولاً مع استمرارية الإنتاج. اقترح عزل موضعي أو Bypass أو Standby قبل Total Shutdown. نقاط دقيقة.',
+  log:BASE+'\nحوّل الملاحظات لتقرير Shift Log احترافي مقسم: 1.HSE 2.Operations 3.Maintenance. مصطلحات دقيقة.',
+  emergency:BASE+'\nفعّل ERP واكتب الخطوات الـ 3 الأولى للإنقاذ وتأمين الموقع. حازم وحاسم.',
+  handover:BASE+'\nأنشئ قائمة استلام صارمة: فحص جهاز الغاز، Radio Check، التحديثات، المعدات المعزولة، LOTO log، فحص PZV بالTag Number، فحص SCBA، الطفايات.',
+  optimize:BASE+'\nاقترح 3 تعديلات تشغيلية لتحسين الكفاءة دون إيقاف المحطة. ضمن Operating Envelopes. مصطلحات معيارية.',
+  interview:BASE+'\nولّد سؤال مقابلة فني معقد وميداني عن الموضوع + الإجابة النموذجية كخبير.',
+  pitch:BASE+'\nصِغ رسالة إقناع لمدير توظيف: 11 سنة + صفر حوادث + 300 شهادة + TOT. اربطها بالشركة والوظيفة.'
+};
+
+// ═══ API ═══
+// ═══ SECURE API — المفتاح محفوظ في الـ Backend ═══
+async function callAI(text, sys) {
+  for (let i = 0; i < 3; i++) {
+    try {
+      const r = await fetch('/api/ai', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ text, system: sys })
+      });
+      if (!r.ok) throw new Error(r.status);
+      const d = await r.json();
+      return d.reply;
+    } catch (e) { if (i === 2) throw e; await new Promise(r => setTimeout(r, 1000 * Math.pow(2, i))); }
+  }
+}
+function fmt(t){return t.replace(/\n/g,'<br>').replace(/\*\*(.*?)\*\*/g,'<strong class="text-flame-400">$1</strong>');}
+
+// ═══ KPI ═══
+function showKpi(k,el){document.querySelectorAll('.kpi-c').forEach(c=>c.classList.remove('act'));el.classList.add('act');const t=document.getElementById('kpiText');t.style.opacity=0;setTimeout(()=>{t.innerHTML=KPI_DATA[k];t.style.opacity=1;},180);}
+
+// ═══ TOOL SIDEBAR ═══
+function openTool(name){document.querySelectorAll('.tool-btn').forEach(b=>b.classList.remove('act'));document.getElementById('tb-'+name).classList.add('act');document.querySelectorAll('.tool-view').forEach(v=>v.classList.remove('act'));document.getElementById('tv-'+name).classList.add('act');}
+
+// ═══ RUN TOOL ═══
+async function runTool(type){
+  let input='',outId='out-'+type,query='';
+  if(type==='pitch'){
+    const c=document.getElementById('in-pitch-c').value.trim(),r=document.getElementById('in-pitch-r').value.trim();
+    if(!c||!r)return;input='ok';query=`الشركة: ${c}، الوظيفة: ${r}`;
+  }else{input=document.getElementById('in-'+type).value.trim();if(!input)return;query=input;}
+  const out=document.getElementById(outId);
+  const btn=document.querySelector('#tv-'+type+' button');
+  const origBtn=btn.textContent;
+  btn.disabled=true;btn.textContent='جاري المعالجة...';
+  out.classList.remove('hidden');
+  out.innerHTML='<div class="typing flex justify-center py-3"><span></span><span></span><span></span></div>';
+  try{const res=await callAI(query,TOOL_SYS[type]);out.innerHTML=fmt(res);}
+  catch(e){out.innerHTML='<span class="text-crimson">⚠️ خطأ في الاتصال. حاول مرة أخرى.</span>';}
+  finally{btn.disabled=false;btn.textContent=origBtn;}
+}
+
+// ═══ CHAT ═══
+function toggleChat(){document.getElementById('chatW').classList.toggle('open');}
+async function sendChat(){
+  const inp=document.getElementById('chatIn');const q=inp.value.trim();if(!q)return;inp.value='';
+  const h=document.getElementById('chatH');
+  const u=document.createElement('div');u.className='p-2.5 bg-flame-500 text-white rounded-xl rounded-br-none text-xs font-bold max-w-[80%] self-end';u.style.animation='msgIn .3s ease';u.textContent=q;h.appendChild(u);
+  const l=document.createElement('div');l.className='p-2.5 bg-vault border border-white/[.04] rounded-xl rounded-tr-none text-xs max-w-[80%] self-start';l.innerHTML='<div class="typing"><span></span><span></span><span></span></div>';h.appendChild(l);h.scrollTop=h.scrollHeight;
+  document.getElementById('chatBtn').disabled=true;
+  try{const res=await callAI(q,BASE);l.innerHTML=fmt(res);}catch(e){l.innerHTML='<span class="text-crimson">عذراً، حدث خطأ.</span>';}
+  finally{document.getElementById('chatBtn').disabled=false;h.scrollTop=h.scrollHeight;}
+}
+
+// ═══ RENDER ═══
+function renderPosts(){const g=document.getElementById('postsG');POSTS.forEach(p=>{const a=document.createElement('a');a.href=p.u;a.target='_blank';a.className='gls p-4 flex gap-3 items-start no-underline text-inherit rv';a.innerHTML=`<div class="w-10 h-10 rounded-lg bg-blue-500/8 border border-blue-500/10 flex items-center justify-center text-base shrink-0">${p.i}</div><div class="flex-1 min-w-0"><h4 class="text-xs font-black text-white mb-0.5 leading-snug">${p.t}</h4><p class="text-[10px] text-steel-400">${p.d}</p></div><span class="text-blue-400 text-sm shrink-0">↗</span>`;g.appendChild(a);});}
+function renderContacts(){const g=document.getElementById('contactG');CONTACTS.forEach(c=>{const a=document.createElement('a');a.href=c.u;a.target='_blank';a.className='gls p-4 text-center no-underline text-inherit rv';a.innerHTML=`<div class="text-xl mb-1.5">${c.i}</div><div class="text-xs font-black text-white">${c.n}</div><div class="text-[9px] font-mono text-steel-500 mt-0.5">${c.h}</div>`;g.appendChild(a);});}
+
+// ═══ RADAR ═══
+function initRadar(){const c=document.getElementById('radarC');if(!c)return;new Chart(c.getContext('2d'),{type:'radar',data:{labels:['Oil & Gas Ops','Process Safety','LOTO Execution','Gas Testing H₂S','Emergency Response','Confined Space','JSA & Risk','PTW Management'],datasets:[{label:'%',data:[100,95,100,98,92,96,95,97],backgroundColor:'rgba(249,115,22,.12)',borderColor:'#F97316',pointBackgroundColor:'#FB923C',pointBorderColor:'#F1F5F9',pointBorderWidth:2,borderWidth:2.5,pointRadius:4}]},options:{responsive:true,maintainAspectRatio:false,scales:{r:{beginAtZero:true,max:100,angleLines:{color:'rgba(255,255,255,.04)'},grid:{color:'rgba(255,255,255,.04)'},pointLabels:{color:'#94A3B8',font:{family:'IBM Plex Mono',size:9}},ticks:{display:false}}},plugins:{legend:{display:false}}}});}
+
+// ═══ REVEAL ═══
+function initReveal(){const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('vis');o.unobserve(e.target);}});},{threshold:.08,rootMargin:'0px 0px -30px 0px'});document.querySelectorAll('.rv').forEach(el=>o.observe(el));}
+
+// ═══ COUNTERS ═══
+function initCounters(){const o=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){const el=e.target;const target=parseInt(el.dataset.target);const dur=1800;const start=performance.now();function up(now){const p=Math.min((now-start)/dur,1);const eased=1-Math.pow(1-p,3);el.textContent=Math.round(eased*target);if(target===0)el.textContent='0';if(p<1)requestAnimationFrame(up);else if(target===300)el.textContent='300+';}requestAnimationFrame(up);o.unobserve(el);}});},{threshold:.5});document.querySelectorAll('.ctr').forEach(el=>o.observe(el));}
+
+// ═══ SMOOTH SCROLL ═══
+document.querySelectorAll('a[href^="#"]').forEach(a=>{a.addEventListener('click',e=>{e.preventDefault();const t=document.querySelector(a.getAttribute('href'));if(t)t.scrollIntoView({behavior:'smooth',block:'start'});});});
+
+// ═══ NAV ═══
+window.addEventListener('scroll',()=>{const n=document.getElementById('nav');n.style.boxShadow=window.scrollY>40?'0 4px 25px rgba(0,0,0,.5)':'none';});
+
+// ═══ INIT ═══
+document.addEventListener('DOMContentLoaded',()=>{renderPosts();renderContacts();initRadar();initReveal();initCounters();
+  // Auto-open chat after 2.5s
+  setTimeout(()=>{const w=document.getElementById('chatW');if(!w.classList.contains('open'))toggleChat();},2500);
+});
+</script>
+</body>
+</html>
